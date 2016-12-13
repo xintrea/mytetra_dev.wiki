@@ -4,7 +4,7 @@
 
 Для добавления новой версии в conf.ini, т. е. для прописывания в conf.ini новых опций (и для удаления старых) нужно сделать следующие действия.
 
-1. Добавить методы получения и установки новых параметров в AppConf.cpp Например: 
+- Добавить методы получения и установки новых параметров в AppConf.cpp Например: 
 ```
 // Разрешена ли периодическая синхронизация
 bool AppConfig::getEnablePeriodicSyncro(void)
@@ -17,17 +17,17 @@ void AppConfig::setEnablePeriodicSyncro(bool state)
   conf->setValue("enablePeriodicSyncro", state);
 }
 ```
-2. Добавить прототипы методов получения и установки новых параметров в AppConf.h
+- Добавить прототипы методов получения и установки новых параметров в AppConf.h
 ```
 // Разрешена ли периодическая синхронизация
 bool getEnablePeriodicSyncro(void);
 void setEnablePeriodicSyncro(bool state);
 ```
-3. В методе AppConf::update_version_process() добавить строку с обновлением до новой версии XX
+- В методе AppConf::update_version_process() добавить строку с обновлением до новой версии XX
 
 `parameterFunctions << &AppConfig::get_parameter_table_33;`
 
-4. В AppConf.cpp добавить метод get_parameter_table_XX();
+- В AppConf.cpp добавить метод get_parameter_table_XX();
 
 ```
 QStringList AppConfig::get_parameter_table_33(bool withEndSignature)
@@ -50,6 +50,6 @@ QStringList AppConfig::get_parameter_table_33(bool withEndSignature)
 ```
 Обратить внимание, что при формировании таблицы за основу берется таблица предыдущей версии. В примере формируется таблица версии 33, за основу берутся старые параметры от версии 32.
 
-5. В AppConf.h добавить прототип метод get_parameter_table_XX();
+- В AppConf.h добавить прототип метод get_parameter_table_XX();
 
 `QStringList get_parameter_table_33(bool withEndSignature)`
